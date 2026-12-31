@@ -6,11 +6,20 @@ main{max-width:960px;margin:auto}h1{margin:0 0 4px}.g{display:grid;gap:16px;grid
 article{background:#151c2b;border:1px solid #27324a;border-radius:14px;padding:20px;display:flex;flex-direction:column}
 span{color:#7fb0ff;font-size:14px}h2{margin:6px 0;font-size:20px}p{line-height:1.5;flex:1}
 a{background:#2563eb;color:#fff;text-decoration:none;text-align:center;padding:12px;border-radius:9px;font-weight:600}
+form{margin-top:20px}form div{display:flex;gap:8px;margin-top:8px;max-width:360px}input{flex:1;min-width:0;padding:12px;border-radius:9px;border:1px solid #27324a;background:#151c2b;color:#eef2f8;font-size:18px}button{background:#2563eb;color:#fff;border:0;border-radius:9px;padding:12px 18px;font-weight:600}a[hidden]{display:none}
 </style></head><body><main><h1>Aplicativos PVSCOM</h1><div>Escolha o aplicativo para conhecer e baixar.</div>
+<form id="f"><label for="s">Digite a senha para liberar os downloads</label><div><input id="s" type="password" inputmode="numeric" autocomplete="off" required><button>Liberar</button></div><p id="m" role="alert"></p></form>
 <div class="g">
-<article><span>Android</span><h2>PVSCOM Station</h2><p>Rádio online para celular e tablet, com Android Auto.</p><a href="https://radio.openmart.ia.br/">Ir para o download</a></article>
-<article><span>Android</span><h2>PVSCOM Alerta Via</h2><p>Avisa sobre radares, lombadas e pedágios, no celular ou na multimídia do carro.</p><a href="https://alerta.openmart.ia.br/">Ir para o download</a></article>
-<article><span>Windows</span><h2>PVSCOM Karaokê</h2><p>Karaokê com fila de cantores, tela para o público e nota no fim da música. Os convidados entram na fila pelo celular.</p><a href="https://github.com/pablovaleriosp/pvscom-karaoke-atualizacoes/releases/latest">Ir para o download</a></article>
-<article><span>Windows</span><h2>PVSCOM VJ Studio</h2><p>Toca vídeos e imagens em festas e shows, com saída para painel de LED.</p><a href="https://github.com/pablovaleriosp/vj-studio-atualizacoes/releases/latest">Ir para o download</a></article>
-<article><span>Windows</span><h2>PVSCOM Directory</h2><p>Gerenciador de arquivos com dois painéis, busca e acesso ao OneDrive e ao Google Drive.</p><a href="https://github.com/pablovaleriosp/pvscom-directory-atualizacoes/releases/latest">Ir para o download</a></article>
-</div></main></body></html>
+<article><span>Android</span><h2>PVSCOM Station</h2><p>Rádio online para celular e tablet, com Android Auto.</p><a data-l="XkBMRkcCGRtKV1BRWRpXRlFWW1VKQhpRVxpaRBs=" hidden>Ir para o download</a></article>
+<article><span>Android</span><h2>PVSCOM Alerta Via</h2><p>Avisa sobre radares, lombadas e pedágios, no celular ou na multimídia do carro.</p><a data-l="XkBMRkcCGRtZWlFKQlUWWURdWFlZREAWX1UWVEYX" hidden>Ir para o download</a></article>
+<article><span>Windows</span><h2>PVSCOM Karaokê</h2><p>Karaokê com fila de cantores, tela para o público e nota no fim da música. Os convidados entram na fila pelo celular.</p><a data-l="XkBMRkcCGRtfX0BQQ1YWVVtVGURZVFhXQFVUU0ZRWUdIGURORVdXWxlTV0ZZWV9dG1VMQ1VUX05ZVVtdRRtKU1hdV0ddRRtUV0BdRUA=" hidden>Ir para o download</a></article>
+<article><span>Windows</span><h2>PVSCOM VJ Studio</h2><p>Toca vídeos e imagens em festas e shows, com saída para painel de LED.</p><a data-l="XkBMRkcCGRtfX0BQQ1YWVVtVGURZVFhXQFVUU0ZRWUdIGUJSG0dMQ1BRWRlZQkFZWl1CV1dXU0cXRFFUU1VLU0cXWlVMU0dM" hidden>Ir para o download</a></article>
+<article><span>Windows</span><h2>PVSCOM Directory</h2><p>Gerenciador de arquivos com dois painéis, busca e acesso ao OneDrive e ao Google Drive.</p><a data-l="XkBMRkcCGRtfX0BQQ1YWVVtVGURZVFhXQFVUU0ZRWUdIGURORVdXWxlcX0ZdVUBXRE0VV0BNV1hRTFVbWVFLGUZdWlFZRVFLGVhZQlFLQg==" hidden>Ir para o download</a></article>
+</div></main><script>
+const f=document.getElementById("f");
+f.onsubmit=async e=>{e.preventDefault();const k=document.getElementById("s").value.trim();
+const d=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(k));
+if([...new Uint8Array(d)].map(b=>b.toString(16).padStart(2,"0")).join("")!=="f21c79072076d9b046af038f0dd39b8c8fd9603407d55896034676b29daa2844"){document.getElementById("m").textContent="Senha incorreta.";return}
+document.querySelectorAll("a[data-l]").forEach(a=>{a.href=[...atob(a.dataset.l)].map((c,i)=>String.fromCharCode(c.charCodeAt(0)^k.charCodeAt(i%k.length))).join("");a.hidden=false});
+f.hidden=true};
+</script></body></html>
